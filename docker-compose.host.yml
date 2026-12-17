@@ -1,0 +1,146 @@
+# Adaptado para distribuição acadêmica em dezembro de 2026; ver PROVENANCE.md.
+name: litellm-agw-perf
+
+# Linux/host-networking variant of docker-compose.yml, for dedicated benchmark hosts.
+#
+# Differences from the base file:
+#   - network_mode: host          -> removes bridge NAT and the docker-proxy hop
+#   - images pinned by digest     -> the base file tracks floating tags (litellm:main-latest),
+#                                    which is why the committed results disagree with each other
+#   - cpuset per service          -> each component gets a fixed core budget, so the result is
+#                                    throughput-per-core rather than throughput-on-a-shared-box
+#   - no healthcheck              -> wait-for-urls.sh already gates readiness, and a healthcheck
+#                                    process would run inside the pinned cpuset during measurement
+#
+# Because host networking removes Docker's service-name DNS, this file pairs with the
+# *.host.yaml configs, which point at 127.0.0.1 instead of mock-server.
+#
+# Usage:
+#   set -a; . ./bench.env; set +a
+#   export COMPOSE_FILE=$PWD/docker-compose.host.yml
+#   ./scripts/run-benchmark.sh ...
+
+services:
+  mock-server:
+    healthcheck:
+      disable: true
+    container_name: perf-mock-server
+    image: ${MOCK_IMAGE:?MOCK_IMAGE must be set (see bench.env)}
+    env_file:
+      - ${MOCK_SERVER_ENV_FILE:?MOCK_SERVER_ENV_FILE must be set}
+    network_mode: host
+    cpuset: ${MOCK_CPUSET:?MOCK_CPUSET must be set (see bench.env)}
+
+  # Deterministic backend for the benchmark program: configurable TTFT, inter-token cadence and
+  # injectable faults. Built from source in mock/. Behind a profile so the phase 1 fixed-body
+  # stack is untouched:
+  #   docker compose -f docker-compose.host.yml --profile llmmock up -d llmmock
+  # Its defaults are set here; individual requests override them with X-Mock-* headers.
+  llmmock:
+    container_name: perf-llmmock
+    profiles: ["llmmock"]
+    build: ./mock
+    image: ${LLMMOCK_IMAGE:-llmmock:dev}
+    environment:
+      PORT: ${LLMMOCK_PORT:-8081}
+      MOCK_TTFT_MS: ${MOCK_TTFT_MS:-250}
+      MOCK_CADENCE_MS: ${MOCK_CADENCE_MS:-25}
+      MOCK_TOKENS: ${MOCK_TOKENS:-512}
+      MOCK_FAULT: ${MOCK_FAULT:-none}
+      MOCK_FAULT_RATE: ${MOCK_FAULT_RATE:-0}
+    network_mode: host
+    cpuset: ${MOCK_CPUSET:?MOCK_CPUSET must be set (see bench.env)}
+
+  litellm:
+    healthcheck:
+      disable: true
+    container_name: perf-litellm
+    image: ${LITELLM_IMAGE:?LITELLM_IMAGE must be set (see bench.env)}
+    command:
+      - --config
+      - /app/config.yaml
+      - --log_config
+      - /app/log-config.json
+    volumes:
+      - ${LITELLM_CONFIG:?LITELLM_CONFIG must be set}:/app/config.yaml:ro
+      - ./configs/litellm-log-config.json:/app/log-config.json:ro
+    environment:
+      DEFAULT_NUM_WORKERS_LITELLM_PROXY: ${LITELLM_WORKERS:?LITELLM_WORKERS must be set}
+      # Match the other gateways' no-access-log measurement path. LiteLLM's production guidance
+      # uses ERROR to silence FastAPI's per-request INFO records while retaining errors.
+      LITELLM_LOG: ERROR
+    network_mode: host
+    cpuset: ${GATEWAY_CPUSET:?GATEWAY_CPUSET must be set (see bench.env)}
+    depends_on:
+      mock-server:
+        condition: service_started
+
+  agentgateway:
+    healthcheck:
+      disable: true
+    container_name: perf-agentgateway
+    image: ${AGW_IMAGE:?AGW_IMAGE must be set (see bench.env)}
+    command: ["-f", "/app/config.yaml"]
+    volumes:
+      - ${AGW_CONFIG:?AGW_CONFIG must be set}:/app/config.yaml:ro
+    network_mode: host
+    # Every SUT uses the same cpuset, but the runner starts only one at a time.
+    cpuset: ${GATEWAY_CPUSET:?GATEWAY_CPUSET must be set (see bench.env)}
+    depends_on:
+      mock-server:
+        condition: service_started
+
+  # Traefik Hub AI Gateway. Behind a compose profile so the existing two-gateway runs are
+  # unaffected unless it is explicitly enabled:
+  #   docker compose -f docker-compose.host.yml --profile traefik up -d
+  #
+  # The Hub token is never stored in this repo. Supply it at runtime:
+  # The token is read from a private file (hub.tokenFilePath), not an env var.
+  traefik:
+    healthcheck:
+      disable: true
+    container_name: perf-traefik
+    profiles: ["traefik"]
+    image: ${TRAEFIK_IMAGE:-example.invalid/benchmark/hub:configure-image}
+    command: ["--configFile=/etc/traefik/traefik.yaml"]
+    volumes:
+      - ./configs/traefik-hub-static.yaml:/etc/traefik/traefik.yaml:ro
+      - ${TRAEFIK_DYNAMIC:-./configs/traefik-hub-dynamic.openai.yaml}:/etc/traefik/dynamic.yaml:ro
+      # Token file, mode 600 on the host; read via hub.tokenFilePath so the value never
+      # reaches the environment or `ps`.
+      - ${TRAEFIK_TOKEN_FILE:-$HOME/.traefik-hub-token}:/etc/traefik/hub-token:ro
+    network_mode: host
+    # Same core budget as every other gateway, so the comparison stays like-for-like.
+    cpuset: ${GATEWAY_CPUSET:?GATEWAY_CPUSET must be set (see bench.env)}
+    depends_on:
+      mock-server:
+        condition: service_started
+
+  # Envoy AI Gateway v1.1.0 standalone mode. The official CLI container launches Envoy Proxy and
+  # the AI Gateway external processor as children in this container; Docker's cpuset and stats
+  # therefore cover the whole synchronous request path.
+  envoy-ai-gateway:
+    container_name: perf-envoy-ai-gateway
+    profiles: ["envoy"]
+    image: ${ENVOY_AIGW_IMAGE:?ENVOY_AIGW_IMAGE must be set (see bench.env)}
+    command: ["run"]
+    environment:
+      # A stable run ID makes the generated standalone configuration available at a known path
+      # for the semantic preflight and failure diagnostics.
+      AIGW_RUN_ID: "0"
+      ANTHROPIC_API_KEY: dummy
+      ANTHROPIC_BASE_URL: http://127.0.0.1:8081/v1
+      # The standalone default writes one access-log record per request. The other targets have
+      # access logs disabled, so disable Envoy's too rather than benchmarking disk/stdout I/O.
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_EXPORTER: none
+      OTEL_METRICS_EXPORTER: none
+    network_mode: host
+    cpuset: ${GATEWAY_CPUSET:?GATEWAY_CPUSET must be set (see bench.env)}
+    # The image healthcheck would otherwise run inside the measured cpuset every ten seconds.
+    # run-benchmark.sh performs readiness and semantic probes outside the container instead.
+    healthcheck:
+      disable: true
+    depends_on:
+      mock-server:
+        condition: service_started

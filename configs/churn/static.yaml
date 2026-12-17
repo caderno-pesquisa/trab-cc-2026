@@ -1,0 +1,21 @@
+# Static config for benchmark 4. The file provider watches a DIRECTORY, not a single file:
+# a bind-mounted file replaced by mv changes inode and the container never sees it.
+hub:
+  tokenFilePath: /etc/traefik/hub-token
+  aigateway:
+    maxRequestBodySize: 1048576
+entryPoints:
+  llm:
+    address: ":4002"
+providers:
+  # Default is 2s, which coalesces provider events: at 1000 writes/min Traefik would apply only
+  # ~30 reconfigurations and the rate label would be a fiction. Zero makes the applied rate equal
+  # the written rate, which is what the benchmark claims to test.
+  providersThrottleDuration: 0s
+  file:
+    directory: /etc/traefik/dyn
+    watch: true          # the whole point of this benchmark
+api:
+  dashboard: false
+log:
+  level: ERROR           # churn at 1000/min would otherwise dominate the log

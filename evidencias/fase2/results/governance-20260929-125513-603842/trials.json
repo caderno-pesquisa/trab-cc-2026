@@ -1,0 +1,2252 @@
+[
+  {
+    "case": "direct",
+    "streams": 32,
+    "rep": 1,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.014716936435,
+    "admitted_successes_per_sec_per_gateway_core": null,
+    "invalid": [],
+    "client": {
+      "label": "direct",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.001169666,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.11630989618911458,
+        "p90": 0.12976326958212406,
+        "p99": 0.1552160073475059,
+        "p99_9": null,
+        "mean": 0.11501608148641913,
+        "stdev": 0.016960979081779865
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 30,
+        "cpu_percent_mean": 1.0376666666666667,
+        "cpu_percent_peak": 1.13,
+        "memory_bytes_mean": 12022273.365333334,
+        "memory_bytes_peak": 12152995.84
+      }
+    }
+  },
+  {
+    "case": "L0-passthrough",
+    "streams": 32,
+    "rep": 1,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01549401000327,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L0-passthrough",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000703485,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2380979084791743,
+        "p90": 0.26040417596062165,
+        "p99": 0.3053443757803782,
+        "p99_9": null,
+        "mean": 0.2386492647892019,
+        "stdev": 0.022614227301167893
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1345,
+        "cpu_percent_peak": 1.23,
+        "memory_bytes_mean": 12802588.672,
+        "memory_bytes_peak": 13358858.24
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.8595000000000002,
+        "cpu_percent_peak": 2.52,
+        "memory_bytes_mean": 39562772.48,
+        "memory_bytes_peak": 42624614.4
+      }
+    }
+  },
+  {
+    "case": "L1-tls",
+    "streams": 32,
+    "rep": 1,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.0,
+    "successes_per_sec_including_drain": 99.9992601938065,
+    "admitted_successes_per_sec_per_gateway_core": 25.0,
+    "invalid": [],
+    "client": {
+      "label": "L1-tls",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000443887,
+      "streams_started": 6000,
+      "streams_ok": 6000,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384000,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6000,
+        "p50": 0.2428836764396057,
+        "p90": 0.26300821772022803,
+        "p99": 0.3023211641389884,
+        "p99_9": null,
+        "mean": 0.2420448083333323,
+        "stdev": 0.02961620873285787
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.141,
+        "cpu_percent_peak": 1.22,
+        "memory_bytes_mean": 13210484.736,
+        "memory_bytes_peak": 13788774.4
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.961,
+        "cpu_percent_peak": 2.57,
+        "memory_bytes_mean": 42448453.632,
+        "memory_bytes_peak": 43033559.04
+      }
+    }
+  },
+  {
+    "case": "L2-jwt",
+    "streams": 32,
+    "rep": 1,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01459383753883,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L2-jwt",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.001243516,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2552731849432622,
+        "p90": 0.27642428008284853,
+        "p99": 0.3177425818680085,
+        "p99_9": null,
+        "mean": 0.25368723846025554,
+        "stdev": 0.03111443766011316
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.133,
+        "cpu_percent_peak": 1.22,
+        "memory_bytes_mean": 13734772.736,
+        "memory_bytes_peak": 14260633.6
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 2.12,
+        "cpu_percent_peak": 2.73,
+        "memory_bytes_mean": 39888355.328,
+        "memory_bytes_peak": 40957378.56
+      }
+    }
+  },
+  {
+    "case": "L3-ratelimit",
+    "streams": 32,
+    "rep": 1,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01416082853613,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L3-ratelimit",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.00150329,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.4456584328541701,
+        "p90": 0.47780616082756394,
+        "p99": 0.5330732094769907,
+        "p99_9": null,
+        "mean": 0.44720357657057314,
+        "stdev": 0.048783442131967836
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1280000000000001,
+        "cpu_percent_peak": 1.2,
+        "memory_bytes_mean": 13145997.312,
+        "memory_bytes_peak": 13683916.8
+      },
+      "role-redis": {
+        "samples": 20,
+        "cpu_percent_mean": 0.8195,
+        "cpu_percent_peak": 0.85,
+        "memory_bytes_mean": 19499319.296,
+        "memory_bytes_peak": 19922944.0
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 3.611,
+        "cpu_percent_peak": 4.22,
+        "memory_bytes_mean": 44483739.648,
+        "memory_bytes_peak": 45329940.48
+      }
+    }
+  },
+  {
+    "case": "L0-passthrough",
+    "streams": 32,
+    "rep": 2,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.0,
+    "successes_per_sec_including_drain": 99.99866889771856,
+    "admitted_successes_per_sec_per_gateway_core": 25.0,
+    "invalid": [],
+    "client": {
+      "label": "L0-passthrough",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000798672,
+      "streams_started": 6000,
+      "streams_ok": 6000,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384000,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6000,
+        "p50": 0.2380979084791743,
+        "p90": 0.25782591679269484,
+        "p99": 0.3053443757803782,
+        "p99_9": null,
+        "mean": 0.23712785433333336,
+        "stdev": 0.02280055894997495
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.141,
+        "cpu_percent_peak": 1.21,
+        "memory_bytes_mean": 13596360.704,
+        "memory_bytes_peak": 14040432.64
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.92,
+        "cpu_percent_peak": 2.59,
+        "memory_bytes_mean": 40538472.448,
+        "memory_bytes_peak": 41743810.56
+      }
+    }
+  },
+  {
+    "case": "L1-tls",
+    "streams": 32,
+    "rep": 2,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.0156421514355,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L1-tls",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000614613,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2428836764396057,
+        "p90": 0.26300821772022803,
+        "p99": 0.30839781953818207,
+        "p99_9": null,
+        "mean": 0.24257712131311346,
+        "stdev": 0.029148268133846057
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1175000000000002,
+        "cpu_percent_peak": 1.2,
+        "memory_bytes_mean": 13702266.88,
+        "memory_bytes_peak": 14134804.48
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.968,
+        "cpu_percent_peak": 2.59,
+        "memory_bytes_mean": 38186516.48,
+        "memory_bytes_peak": 40496005.12
+      }
+    }
+  },
+  {
+    "case": "L2-jwt",
+    "streams": 32,
+    "rep": 2,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01450037925898,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L2-jwt",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.001299584,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2527457276665962,
+        "p90": 0.2736874060226223,
+        "p99": 0.32412920776355547,
+        "p99_9": null,
+        "mean": 0.25273336110648187,
+        "stdev": 0.031524986685998416
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.123,
+        "cpu_percent_peak": 1.22,
+        "memory_bytes_mean": 14102298.624,
+        "memory_bytes_peak": 14638120.96
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 2.039,
+        "cpu_percent_peak": 2.72,
+        "memory_bytes_mean": 41040216.064,
+        "memory_bytes_peak": 42760929.28
+      }
+    }
+  },
+  {
+    "case": "L3-ratelimit",
+    "streams": 32,
+    "rep": 2,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01552035878318,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L3-ratelimit",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000687678,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.4456584328541701,
+        "p90": 0.47780616082756394,
+        "p99": 0.5384039415717607,
+        "p99_9": null,
+        "mean": 0.4469876635560739,
+        "stdev": 0.04432597333129822
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1395,
+        "cpu_percent_peak": 1.21,
+        "memory_bytes_mean": 13544980.48,
+        "memory_bytes_peak": 14365491.2
+      },
+      "role-redis": {
+        "samples": 20,
+        "cpu_percent_mean": 0.825,
+        "cpu_percent_peak": 0.84,
+        "memory_bytes_mean": 12042895.36,
+        "memory_bytes_peak": 12310282.24
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 3.5755,
+        "cpu_percent_peak": 4.16,
+        "memory_bytes_mean": 40648048.64,
+        "memory_bytes_peak": 43190845.44
+      }
+    }
+  },
+  {
+    "case": "direct",
+    "streams": 32,
+    "rep": 2,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01632109527483,
+    "admitted_successes_per_sec_per_gateway_core": null,
+    "invalid": [],
+    "client": {
+      "label": "direct",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000207309,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.11747299515100569,
+        "p90": 0.13237151130072475,
+        "p99": 0.15833584909519077,
+        "p99_9": null,
+        "mean": 0.11601925929011807,
+        "stdev": 0.01713737574074655
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 30,
+        "cpu_percent_mean": 1.045,
+        "cpu_percent_peak": 1.14,
+        "memory_bytes_mean": 13363751.594666667,
+        "memory_bytes_peak": 13621002.24
+      }
+    }
+  },
+  {
+    "case": "L1-tls",
+    "streams": 32,
+    "rep": 3,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01586433440218,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L1-tls",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000481323,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.24531251320400177,
+        "p90": 0.26563829989743026,
+        "p99": 0.3177425818680085,
+        "p99_9": null,
+        "mean": 0.2437509906682216,
+        "stdev": 0.03298665060879963
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1365,
+        "cpu_percent_peak": 1.23,
+        "memory_bytes_mean": 14440988.672,
+        "memory_bytes_peak": 15120465.92
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.963,
+        "cpu_percent_peak": 2.6,
+        "memory_bytes_mean": 38900072.448,
+        "memory_bytes_peak": 40800092.16
+      }
+    }
+  },
+  {
+    "case": "L2-jwt",
+    "streams": 32,
+    "rep": 3,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.0157978594354,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L2-jwt",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000521202,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2552731849432622,
+        "p90": 0.27642428008284853,
+        "p99": 0.32737049984119115,
+        "p99_9": null,
+        "mean": 0.2540056835527415,
+        "stdev": 0.03172434174261751
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1215000000000002,
+        "cpu_percent_peak": 1.21,
+        "memory_bytes_mean": 14504427.520000001,
+        "memory_bytes_peak": 14900264.96
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 2.086,
+        "cpu_percent_peak": 2.75,
+        "memory_bytes_mean": 40262172.672,
+        "memory_bytes_peak": 42907729.92
+      }
+    }
+  },
+  {
+    "case": "L3-ratelimit",
+    "streams": 32,
+    "rep": 3,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.0145451564679,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L3-ratelimit",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.001272721,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.4456584328541701,
+        "p90": 0.4730754067599643,
+        "p99": 0.5384039415717607,
+        "p99_9": null,
+        "mean": 0.44543727862022975,
+        "stdev": 0.04754500296440266
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1485,
+        "cpu_percent_peak": 1.23,
+        "memory_bytes_mean": 13303808.0,
+        "memory_bytes_peak": 13757317.12
+      },
+      "role-redis": {
+        "samples": 20,
+        "cpu_percent_mean": 0.82,
+        "cpu_percent_peak": 0.84,
+        "memory_bytes_mean": 14683209.728,
+        "memory_bytes_peak": 15036579.84
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 3.6069999999999998,
+        "cpu_percent_peak": 4.28,
+        "memory_bytes_mean": 42891476.992,
+        "memory_bytes_peak": 43851448.32
+      }
+    }
+  },
+  {
+    "case": "direct",
+    "streams": 32,
+    "rep": 3,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.0,
+    "successes_per_sec_including_drain": 99.99876111034867,
+    "admitted_successes_per_sec_per_gateway_core": null,
+    "invalid": [],
+    "client": {
+      "label": "direct",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000743343,
+      "streams_started": 6000,
+      "streams_ok": 6000,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384000,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6000,
+        "p50": 0.11630989618911458,
+        "p90": 0.12976326958212406,
+        "p99": 0.15833584909519077,
+        "p99_9": null,
+        "mean": 0.11488445083333329,
+        "stdev": 0.016949909036280977
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 30,
+        "cpu_percent_mean": 1.044,
+        "cpu_percent_peak": 1.15,
+        "memory_bytes_mean": 13184095.573333334,
+        "memory_bytes_peak": 13767802.88
+      }
+    }
+  },
+  {
+    "case": "L0-passthrough",
+    "streams": 32,
+    "rep": 3,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01576413274577,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L0-passthrough",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000541435,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2380979084791743,
+        "p90": 0.25782591679269484,
+        "p99": 0.3053443757803782,
+        "p99_9": null,
+        "mean": 0.2368080079986669,
+        "stdev": 0.022317021455106563
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.135,
+        "cpu_percent_peak": 1.21,
+        "memory_bytes_mean": 13267107.84,
+        "memory_bytes_peak": 13904117.76
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.8415000000000001,
+        "cpu_percent_peak": 2.52,
+        "memory_bytes_mean": 40547385.344,
+        "memory_bytes_peak": 41188065.28
+      }
+    }
+  },
+  {
+    "case": "L2-jwt",
+    "streams": 32,
+    "rep": 4,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.0,
+    "successes_per_sec_including_drain": 99.99987259349565,
+    "admitted_successes_per_sec_per_gateway_core": 25.0,
+    "invalid": [],
+    "client": {
+      "label": "L2-jwt",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 7.6444e-05,
+      "streams_started": 6000,
+      "streams_ok": 6000,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384000,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6000,
+        "p50": 0.2552731849432622,
+        "p90": 0.2736874060226223,
+        "p99": 0.3306442048396029,
+        "p99_9": null,
+        "mean": 0.2540328136666659,
+        "stdev": 0.02966170689697911
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.131,
+        "cpu_percent_peak": 1.21,
+        "memory_bytes_mean": 12992905.216,
+        "memory_bytes_peak": 13337886.72
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 2.118,
+        "cpu_percent_peak": 2.76,
+        "memory_bytes_mean": 41536192.512,
+        "memory_bytes_peak": 43400560.64
+      }
+    }
+  },
+  {
+    "case": "L3-ratelimit",
+    "streams": 32,
+    "rep": 4,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.0,
+    "successes_per_sec_including_drain": 99.99922283603989,
+    "admitted_successes_per_sec_per_gateway_core": 25.0,
+    "invalid": [],
+    "client": {
+      "label": "L3-ratelimit",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000466302,
+      "streams_started": 6000,
+      "streams_ok": 6000,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384000,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6000,
+        "p50": 0.4456584328541701,
+        "p90": 0.4730754067599643,
+        "p99": 0.5277952569079117,
+        "p99_9": null,
+        "mean": 0.44539288249999953,
+        "stdev": 0.04303541359818407
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1405,
+        "cpu_percent_peak": 1.23,
+        "memory_bytes_mean": 12518948.864,
+        "memory_bytes_peak": 13201571.84
+      },
+      "role-redis": {
+        "samples": 20,
+        "cpu_percent_mean": 0.8165,
+        "cpu_percent_peak": 0.85,
+        "memory_bytes_mean": 12030836.736,
+        "memory_bytes_peak": 12404654.08
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 3.644,
+        "cpu_percent_peak": 4.22,
+        "memory_bytes_mean": 41994420.224,
+        "memory_bytes_peak": 44606423.04
+      }
+    }
+  },
+  {
+    "case": "direct",
+    "streams": 32,
+    "rep": 4,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.0158937155022,
+    "admitted_successes_per_sec_per_gateway_core": null,
+    "invalid": [],
+    "client": {
+      "label": "direct",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000463697,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.11747299515100569,
+        "p90": 0.13106090227794534,
+        "p99": 0.15833584909519077,
+        "p99_9": null,
+        "mean": 0.11577145009165155,
+        "stdev": 0.01861470484280719
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 30,
+        "cpu_percent_mean": 1.0453333333333334,
+        "cpu_percent_peak": 1.15,
+        "memory_bytes_mean": 12564736.682666667,
+        "memory_bytes_peak": 13149143.04
+      }
+    }
+  },
+  {
+    "case": "L0-passthrough",
+    "streams": 32,
+    "rep": 4,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01579415721625,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L0-passthrough",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000523423,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2380979084791743,
+        "p90": 0.25782591679269484,
+        "p99": 0.3053443757803782,
+        "p99_9": null,
+        "mean": 0.23783747842026443,
+        "stdev": 0.022149221650857975
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1325,
+        "cpu_percent_peak": 1.21,
+        "memory_bytes_mean": 13669761.024,
+        "memory_bytes_peak": 14438891.52
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.8365,
+        "cpu_percent_peak": 2.51,
+        "memory_bytes_mean": 38529925.12,
+        "memory_bytes_peak": 40485519.36
+      }
+    }
+  },
+  {
+    "case": "L1-tls",
+    "streams": 32,
+    "rep": 4,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.0,
+    "successes_per_sec_including_drain": 99.99825894531324,
+    "admitted_successes_per_sec_per_gateway_core": 25.0,
+    "invalid": [],
+    "client": {
+      "label": "L1-tls",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.001044651,
+      "streams_started": 6000,
+      "streams_ok": 6000,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384000,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6000,
+        "p50": 0.2428836764396057,
+        "p90": 0.26300821772022803,
+        "p99": 0.3053443757803782,
+        "p99_9": null,
+        "mean": 0.24217663316666646,
+        "stdev": 0.028698203169241616
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.125,
+        "cpu_percent_peak": 1.22,
+        "memory_bytes_mean": 13512998.912,
+        "memory_bytes_peak": 14061404.16
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.9495,
+        "cpu_percent_peak": 2.54,
+        "memory_bytes_mean": 39462109.184,
+        "memory_bytes_peak": 40863006.72
+      }
+    }
+  },
+  {
+    "case": "L3-ratelimit",
+    "streams": 32,
+    "rep": 5,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01551295105243,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L3-ratelimit",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000692122,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.4456584328541701,
+        "p90": 0.4730754067599643,
+        "p99": 0.5277952569079117,
+        "p99_9": null,
+        "mean": 0.44403755674054096,
+        "stdev": 0.03993393739503469
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1465,
+        "cpu_percent_peak": 1.23,
+        "memory_bytes_mean": 13452705.792,
+        "memory_bytes_peak": 14134804.48
+      },
+      "role-redis": {
+        "samples": 20,
+        "cpu_percent_mean": 0.8175,
+        "cpu_percent_peak": 0.84,
+        "memory_bytes_mean": 11832655.872,
+        "memory_bytes_peak": 11943280.64
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 3.451,
+        "cpu_percent_peak": 4.27,
+        "memory_bytes_mean": 40512258.048,
+        "memory_bytes_peak": 41439723.52
+      }
+    }
+  },
+  {
+    "case": "direct",
+    "streams": 32,
+    "rep": 5,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01608121586753,
+    "admitted_successes_per_sec_per_gateway_core": null,
+    "invalid": [],
+    "client": {
+      "label": "direct",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000351214,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.11747299515100569,
+        "p90": 0.13237151130072475,
+        "p99": 0.15833584909519077,
+        "p99_9": null,
+        "mean": 0.11601232377936983,
+        "stdev": 0.01746682835442348
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 30,
+        "cpu_percent_mean": 1.047,
+        "cpu_percent_peak": 1.15,
+        "memory_bytes_mean": 12574523.391999999,
+        "memory_bytes_peak": 13746831.36
+      }
+    }
+  },
+  {
+    "case": "L0-passthrough",
+    "streams": 32,
+    "rep": 5,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01519123756476,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L0-passthrough",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000885123,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2380979084791743,
+        "p90": 0.25782591679269484,
+        "p99": 0.30839781953818207,
+        "p99_9": null,
+        "mean": 0.23864197600399797,
+        "stdev": 0.037040088807392534
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1280000000000001,
+        "cpu_percent_peak": 1.23,
+        "memory_bytes_mean": 13336313.856,
+        "memory_bytes_peak": 13746831.36
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.8185,
+        "cpu_percent_peak": 2.08,
+        "memory_bytes_mean": 38815137.792,
+        "memory_bytes_peak": 40139489.28
+      }
+    }
+  },
+  {
+    "case": "L1-tls",
+    "streams": 32,
+    "rep": 5,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01553296392972,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L1-tls",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000680116,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2428836764396057,
+        "p90": 0.26300821772022803,
+        "p99": 0.3053443757803782,
+        "p99_9": null,
+        "mean": 0.24288776337277201,
+        "stdev": 0.0298630700516177
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.143,
+        "cpu_percent_peak": 1.22,
+        "memory_bytes_mean": 12620660.736,
+        "memory_bytes_peak": 12960399.36
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 1.8880000000000001,
+        "cpu_percent_peak": 2.62,
+        "memory_bytes_mean": 39036911.616000004,
+        "memory_bytes_peak": 40254832.64
+      }
+    }
+  },
+  {
+    "case": "L2-jwt",
+    "streams": 32,
+    "rep": 5,
+    "backend_attempts_per_client_request": 1.0,
+    "injected_attempt_fraction": 0.0,
+    "log_bytes_per_request": 0.0,
+    "admitted_successes_per_sec": 100.01666666666667,
+    "successes_per_sec_including_drain": 100.01536676527789,
+    "admitted_successes_per_sec_per_gateway_core": 25.004166666666666,
+    "invalid": [],
+    "client": {
+      "label": "L2-jwt",
+      "model": "benchmark-model",
+      "api": "openai",
+      "stream": false,
+      "load_model": "open_loop_fixed_rate_no_queue",
+      "requested_qps": 100,
+      "streams": 32,
+      "duration_sec": 60,
+      "drain_sec": 0.000779821,
+      "streams_started": 6001,
+      "streams_ok": 6001,
+      "streams_failed": 0,
+      "streams_cancelled": 0,
+      "scheduled_dropped": 0,
+      "active": 0,
+      "peak_active": 1,
+      "tokens_total": 384064,
+      "observed_ttft_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "latency_ms": {
+        "count": 6001,
+        "p50": 0.2552731849432622,
+        "p90": 0.27642428008284853,
+        "p99": 0.3306442048396029,
+        "p99_9": null,
+        "mean": 0.2543217947008838,
+        "stdev": 0.03194719346889355
+      },
+      "inter_token_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "jitter_abs_ms": {
+        "count": 0,
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_9": null,
+        "mean": null,
+        "stdev": null
+      },
+      "configured_ttft_ms": 0,
+      "configured_cadence_ms": 0,
+      "attribution": "client-observed; includes client, network, gateway (if present), backend scheduling; compare direct control",
+      "protocol": "HTTP/1.1; connection reuse enabled; compression disabled",
+      "admission_start_sec": 0,
+      "admission_end_sec": 60.0,
+      "errors": {}
+    },
+    "resources": {
+      "role-mock": {
+        "samples": 20,
+        "cpu_percent_mean": 1.1285,
+        "cpu_percent_peak": 1.21,
+        "memory_bytes_mean": 13296992.256000001,
+        "memory_bytes_peak": 13904117.76
+      },
+      "role-gateway": {
+        "samples": 20,
+        "cpu_percent_mean": 2.062,
+        "cpu_percent_peak": 2.72,
+        "memory_bytes_mean": 40579891.2,
+        "memory_bytes_peak": 41072721.92
+      }
+    }
+  }
+]

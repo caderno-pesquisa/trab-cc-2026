@@ -1,0 +1,35 @@
+# LiteLLM configured per its OWN documented production guidance
+# (https://docs.litellm.ai/docs/proxy/prod), not our guesses. Every previous run used defaults,
+# which meant LiteLLM carried per-request work the other gateways did not. This config answers
+# whether that materially changed its numbers.
+#
+# Same three models as the parity config, so only the tuning differs.
+model_list:
+  - model_name: openai/gpt-3.5-turbo
+    litellm_params:
+      model: openai/dummy
+      api_base: http://127.0.0.1:8081/v1
+      api_key: dummy
+  - model_name: openai/gpt-4o-mini
+    litellm_params:
+      model: openai/dummy-mini
+      api_base: http://127.0.0.1:8081/v1
+      api_key: dummy
+  - model_name: openai/gpt-4o
+    litellm_params:
+      model: openai/dummy-4o
+      api_base: http://127.0.0.1:8081/v1
+      api_key: dummy
+
+litellm_settings:
+  set_verbose: false        # no debug logging on the request path
+  json_logs: true           # documented production log format
+  request_timeout: 600      # fail hung requests rather than holding connections
+
+general_settings:
+  disable_spend_logs: true  # stop the spend-log queue and its background task
+  disable_error_logs: true  # keep LLM exceptions out of the spend table
+  proxy_batch_write_at: 60  # batch rather than per-request DB writes
+
+router_settings:
+  routing_strategy: simple-shuffle   # usage-based routing adds Redis lookups to the request path

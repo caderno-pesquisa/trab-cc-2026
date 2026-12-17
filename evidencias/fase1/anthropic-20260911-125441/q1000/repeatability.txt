@@ -1,0 +1,4 @@
+NOT PUBLISHABLE
+- litellm P50: CV 14.30% exceeds 5.00% (range 3.964952–5.699540 ms)
+- litellm P90: CV 19.65% exceeds 5.00% (range 6.587440–11.142073 ms)
+- litellm P99: CV 23.92% exceeds 5.00% (range 9.032625–18.709184 ms)

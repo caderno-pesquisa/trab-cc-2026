@@ -1,0 +1,16 @@
+# Static config for topology A's API-management hop.
+hub:
+  tokenFilePath: /etc/traefik/hub-token
+  aigateway:
+    maxRequestBodySize: 1048576
+entryPoints:
+  apigw:
+    address: ":4102"
+providers:
+  file:
+    filename: /etc/traefik/dynamic.yaml
+    watch: false
+api:
+  dashboard: false
+log:
+  level: INFO

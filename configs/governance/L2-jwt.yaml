@@ -1,0 +1,21 @@
+tls:
+  certificates:
+    - certFile: /etc/traefik/cert.pem
+      keyFile: /etc/traefik/key.pem
+http:
+  routers:
+    r:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [llmtls]
+      tls: {}
+      service: backend
+      middlewares: [auth]
+  services:
+    backend:
+      loadBalancer:
+        servers: [{url: "http://127.0.0.1:8081"}]
+  middlewares:
+    auth:
+      plugin:
+        jwt:
+          signingSecret: benchsecret0123456789benchsecret01

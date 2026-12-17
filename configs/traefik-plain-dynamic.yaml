@@ -1,0 +1,18 @@
+# Traefik as a PLAIN reverse proxy - no AI middleware at all.
+#
+# This is the control measurement: it establishes what pure HTTP forwarding costs on this
+# hardware. Without it you cannot separate "agentgateway is fast because it is Rust" from
+# "any competent proxy is fast", nor price the AI layer on top of Traefik itself.
+http:
+  routers:
+    passthrough:
+      rule: "PathPrefix(`/`)"
+      entryPoints:
+        - llm
+      service: mock-backend
+
+  services:
+    mock-backend:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8081"

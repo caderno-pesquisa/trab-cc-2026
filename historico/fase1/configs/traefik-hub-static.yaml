@@ -1,0 +1,31 @@
+# Traefik Hub AI Gateway - static configuration (standalone Docker, no Kubernetes).
+#
+# The Hub token is NOT stored here and NOT in the repo. Traefik reads it from a file via
+# hub.tokenFilePath, so the value never appears in the environment, in `ps`, or in compose output.
+# Create that file once on the host (see docs), mode 600.
+
+hub:
+  tokenFilePath: /etc/traefik/hub-token
+  # Set a concrete sub-field: --hub.aigateway is a boolean-enabled struct, and an empty
+  # map parses as null, which leaves the AI middlewares unregistered.
+  aigateway:
+    maxRequestBodySize: 1048576
+
+entryPoints:
+  llm:
+    address: ":4002"
+
+providers:
+  file:
+    filename: /etc/traefik/dynamic.yaml
+    watch: false
+
+api:
+  dashboard: false
+  insecure: false
+
+log:
+  level: INFO
+
+# No access log: writing a line per request would tax the gateway under load and is not
+# something the other two gateways are doing.

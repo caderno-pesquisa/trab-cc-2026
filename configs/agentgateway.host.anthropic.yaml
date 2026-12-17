@@ -1,0 +1,21 @@
+# Anthropic Messages config for host networking.
+config:
+  adminAddr: 0.0.0.0:23500
+  statsAddr: 0.0.0.0:23501
+  readinessAddr: 0.0.0.0:23502
+llm:
+  port: 4001
+  models:
+    - name: "claude-haiku-4-5-20251001"
+      provider: anthropic
+      params:
+        baseUrl: http://127.0.0.1:8081/v1
+        model: claude-haiku-4-5-20251001
+        apiKey: dummy
+
+# Agentgateway emits a structured access-log record for every request by default. The other
+# measured gateways have access logs disabled, so suppress successful request records while
+# retaining startup, warning, and error logs.
+frontendPolicies:
+  accessLog:
+    filter: "false"

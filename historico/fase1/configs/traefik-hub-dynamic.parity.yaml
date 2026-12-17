@@ -1,0 +1,53 @@
+# Parity config: three named models on Traefik Hub.
+#
+# IMPORTANT FUNCTIONAL DIFFERENCE, verified empirically against v3.20.10:
+# Traefik routers match on HTTP attributes only. A body matcher does not exist --
+# `Body(...)` fails with "unsupported function: Body". The model name lives in the JSON
+# request body, so Traefik cannot select a model the way LiteLLM and agentgateway do.
+#
+# Multiple models are therefore expressed as multiple ROUTES, keyed on path. That is a real
+# deployment pattern, but it is a different contract: the client must know which path to call,
+# whereas the other two read the model from the body of a single endpoint.
+#
+# The benchmark posts to /v1/chat/completions with the model in the body, so on that path
+# Traefik performs no model lookup at all. See docs/feature-parity.md.
+http:
+  routers:
+    chat-default:
+      rule: "PathPrefix(`/v1/chat/completions`)"
+      entryPoints: [llm]
+      service: mock-backend
+      middlewares: [ai-gpt35]
+    chat-mini:
+      rule: "PathPrefix(`/gpt-4o-mini/v1/chat/completions`)"
+      entryPoints: [llm]
+      service: mock-backend
+      middlewares: [ai-mini]
+    chat-4o:
+      rule: "PathPrefix(`/gpt-4o/v1/chat/completions`)"
+      entryPoints: [llm]
+      service: mock-backend
+      middlewares: [ai-4o]
+
+  services:
+    mock-backend:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8081"
+
+  middlewares:
+    ai-gpt35:
+      plugin:
+        chat-completion:
+          model: gpt-3.5-turbo
+          token: dummy
+    ai-mini:
+      plugin:
+        chat-completion:
+          model: gpt-4o-mini
+          token: dummy
+    ai-4o:
+      plugin:
+        chat-completion:
+          model: gpt-4o
+          token: dummy

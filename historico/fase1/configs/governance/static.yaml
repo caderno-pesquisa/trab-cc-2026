@@ -1,0 +1,22 @@
+# Static config for the governance-cost benchmark (program benchmark 2).
+# Two entryPoints so the TLS layer is measured against the same binary and cores as plaintext.
+hub:
+  tokenFilePath: /etc/traefik/hub-token
+  aigateway:
+    maxRequestBodySize: 1048576
+
+entryPoints:
+  llm:
+    address: ":4002"
+  llmtls:
+    address: ":4443"
+
+providers:
+  file:
+    filename: /etc/traefik/dynamic.yaml
+    watch: false
+
+api:
+  dashboard: false
+log:
+  level: INFO

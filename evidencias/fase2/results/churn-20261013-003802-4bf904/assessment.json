@@ -1,0 +1,14 @@
+{
+  "publication": "NOT ESTABLISHED",
+  "limitations": [
+    "descriptive experiment; no load-generator core-scaling or backend-capacity proof",
+    "gateway/backend warmup uses a separate client process; measured connections start cold",
+    "same-host diagnostic; concurrency/durability claims require separate load host"
+  ],
+  "invalid_trials": 0,
+  "variable_metrics": [],
+  "insufficient_repetition_metrics": [],
+  "repeatability_gate_scope": "latency percentiles only; cadence/jitter and nonstationary families descriptive; throughput/resources not gated",
+  "repeatability_policy": "per metric; failed repetitions retained; no retry-until-pass",
+  "scope": "synthetic fixed traffic; CPU affinity is not exclusive host ownership; Docker memory is not process RSS"
+}

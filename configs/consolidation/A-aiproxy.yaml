@@ -1,0 +1,19 @@
+# Controlled layering experiment: the same Hub AI middleware as topology B.
+http:
+  routers:
+    ai:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [llm]
+      service: backend
+      middlewares: [ai]
+  services:
+    backend:
+      loadBalancer:
+        servers: [{url: "http://127.0.0.1:8081"}]
+  middlewares:
+    ai:
+      plugin:
+        chat-completion:
+          model: benchmark-model
+          token: dummy
+          allowModelOverride: true

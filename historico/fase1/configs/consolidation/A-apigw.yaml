@@ -1,0 +1,18 @@
+# Hop 2 of topology A: API management. JWT only; TLS was terminated upstream and model
+# routing happens downstream.
+http:
+  routers:
+    r:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [apigw]
+      service: aiproxy
+      middlewares: [auth]
+  services:
+    aiproxy:
+      loadBalancer:
+        servers: [{url: "http://127.0.0.1:4103"}]
+  middlewares:
+    auth:
+      plugin:
+        jwt:
+          signingSecret: benchsecret0123456789benchsecret01

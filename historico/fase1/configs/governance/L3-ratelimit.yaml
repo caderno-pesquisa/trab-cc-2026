@@ -1,0 +1,35 @@
+tls:
+  certificates:
+    - certFile: /etc/traefik/cert.pem
+      keyFile: /etc/traefik/key.pem
+http:
+  routers:
+    r:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [llmtls]
+      tls: {}
+      service: backend
+      middlewares: [auth, ratelimit]
+  services:
+    backend:
+      loadBalancer:
+        servers: [{url: "http://127.0.0.1:8081"}]
+  middlewares:
+    auth:
+      plugin:
+        jwt:
+          signingSecret: benchsecret0123456789benchsecret01
+    ratelimit:
+      plugin:
+        ai-rate-limit:
+          # TokenLimitConfig is an object: {limit, period, jsonQuery}. Determined empirically --
+          # traefik/reference declares it `type: object` with no sub-shape, and the live docs show
+          # only the store. `average` and `tokens` are not accepted; jsonQuery is required.
+          totalTokenLimit:
+            limit: 1000000000
+            period: 1m
+            jsonQuery: usage.total_tokens
+          store:
+            redis:
+              endpoints:
+                - 127.0.0.1:6379

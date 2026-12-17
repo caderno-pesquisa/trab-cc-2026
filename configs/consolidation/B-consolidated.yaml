@@ -1,0 +1,28 @@
+# Topology B: one binary doing TLS termination, JWT and AI model handling, straight to the backend.
+tls:
+  certificates:
+    - certFile: /etc/traefik/cert.pem
+      keyFile: /etc/traefik/key.pem
+http:
+  routers:
+    r:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [llmtls]
+      tls: {}
+      service: backend
+      middlewares: [auth, ai]
+  services:
+    backend:
+      loadBalancer:
+        servers: [{url: "http://127.0.0.1:8081"}]
+  middlewares:
+    auth:
+      plugin:
+        jwt:
+          signingSecret: benchsecret0123456789benchsecret01
+    ai:
+      plugin:
+        chat-completion:
+          model: gpt-3.5-turbo
+          token: dummy
+          allowModelOverride: true

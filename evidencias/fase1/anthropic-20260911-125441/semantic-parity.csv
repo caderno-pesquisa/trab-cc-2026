@@ -1,0 +1,6 @@
+TARGET,BACKEND_PATH,MODEL,AUTH_INJECTED,RESPONSE_OK
+direct,/v1/messages,claude-haiku-4-5-20251001,n/a,yes
+litellm,/v1/messages,claude-haiku-4-5-20251001,yes,yes
+agentgateway,/v1/messages,claude-haiku-4-5-20251001,yes,yes
+traefik,/v1/messages,claude-haiku-4-5-20251001,yes,yes
+envoy-ai-gateway,/v1/messages,claude-haiku-4-5-20251001,yes,yes

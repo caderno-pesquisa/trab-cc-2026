@@ -1,0 +1,25 @@
+# Adaptado para distribuição acadêmica em dezembro de 2026; ver PROVENANCE.md.
+payloads/
+/results/
+/historico/fase1/results/
+**/fortio
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+
+/mock/llmmock
+/loadgen/streamload
+/.benchmark.lock
+
+# Private local material and generated output
+.DS_Store
+*.key
+*.p12
+*.pfx
+.traefik-hub-token
+*.log
+/figuras/
+/tabelas/

@@ -1,0 +1,15 @@
+# Host-networking variant of litellm-config.yaml.
+# Identical except api_base: host networking removes Docker's service-name DNS,
+# so mock-server:8081 becomes 127.0.0.1:8081.
+model_list:
+  - model_name: openai/gpt-3.5-turbo
+    litellm_params:
+      model: openai/dummy
+      api_base: http://127.0.0.1:8081/v1
+      api_key: dummy
+  # - model_name: claude-mock # for testing litellm rust
+  #   litellm_params:
+  #     model: anthropic/claude-3-5-haiku-20241022
+  #     api_base: http://127.0.0.1:8081   # Anthropic-style base
+  #     api_key: dummy
+  #     rust: true

@@ -1,0 +1,3 @@
+CONTAINER,SAMPLES,AVG_CPU%,PEAK_CPU%,AVG_MEM,PEAK_MEM
+perf-agentgateway,19,7.23%,7.59%,15.64MiB,16.81MiB
+perf-mock-server,19,1.38%,1.43%,4.94MiB,5.20MiB

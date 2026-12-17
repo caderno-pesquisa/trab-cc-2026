@@ -1,0 +1,9 @@
+# Anthropic Messages config for host networking, with LiteLLM's Rust gateway enabled.
+# This is the mode Solo.io's published benchmark used (rust: true, /v1/messages).
+model_list:
+  - model_name: claude-haiku-4-5-20251001
+    litellm_params:
+      model: anthropic/claude-haiku-4-5-20251001
+      api_base: http://127.0.0.1:8081   # Anthropic-style base, no /v1 suffix
+      api_key: dummy
+      rust: true

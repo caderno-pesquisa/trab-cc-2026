@@ -1,0 +1,29 @@
+# Traefik with retry and circuit breaker CONFIGURED.
+#
+# Configuration is not activation evidence. The default 10% fault rate is below the
+# 30% breaker threshold; mid-stream resets cannot establish pre-response retry behavior.
+# Use reset-before-headers for retry diagnostics and inspect resilience-evidence.json.
+# A separate above-threshold status run is needed to investigate breaker behavior.
+http:
+  routers:
+    r:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [llm]
+      service: backend
+      middlewares: [breaker, retry]
+  services:
+    backend:
+      loadBalancer:
+        servers: [{url: "http://127.0.0.1:8081"}]
+  middlewares:
+    retry:
+      retry:
+        attempts: 3
+        initialInterval: 20ms
+    breaker:
+      circuitBreaker:
+        # Trip when more than 30% of recent requests fail.
+        expression: "NetworkErrorRatio() > 0.30 || ResponseCodeRatio(500, 600, 0, 600) > 0.30"
+        checkPeriod: 1s
+        fallbackDuration: 5s
+        recoveryDuration: 5s

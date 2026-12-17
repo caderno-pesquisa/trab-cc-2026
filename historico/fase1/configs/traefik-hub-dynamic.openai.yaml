@@ -1,0 +1,37 @@
+# Traefik Hub AI Gateway - dynamic configuration, OpenAI chat completions.
+#
+# Plugin key is `chat-completion`, HYPHENATED - verified empirically against v3.20.10.
+# traefik/reference lists `yaml_path: http.middlewares.<name>.plugin.chatcompletion`, but that is
+# the Go registration name, not the wire key: `chatcompletion`, `ChatCompletion` and
+# `chatCompletion` all fail with "unknown plugin type". Only the hyphenated form loads.
+#
+# Requires `--hub.aigateway=true` in the static config, plus a valid Hub token. Without the flag
+# the plugin is never registered and the router fails with the same "unknown plugin type" error,
+# which is indistinguishable from a misspelling - check the flag before chasing the key.
+#
+# Unlike litellm and agentgateway, the middleware carries no provider or baseUrl: the upstream
+# is an ordinary Traefik service, and the middleware layers LLM semantics onto that route.
+# Host networking means the mock backend is 127.0.0.1.
+http:
+  routers:
+    chat:
+      rule: "PathPrefix(`/v1/chat/completions`)"
+      entryPoints:
+        - llm
+      service: mock-backend
+      middlewares:
+        - ai-chat
+
+  services:
+    mock-backend:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8081"
+
+  middlewares:
+    ai-chat:
+      plugin:
+        chat-completion:
+          model: gpt-3.5-turbo
+          token: dummy
+          allowModelOverride: true

@@ -1,0 +1,1 @@
+PASS: at least 5 trials; all gated metrics have CV <= 5%

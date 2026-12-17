@@ -1,0 +1,17 @@
+case,streams,metric,percentile,N,median_ms,mean_ms,stdev_ms,cv_percent,status
+plain-tls-soak,10000,observed_ttft_ms,p50,1,559.0197233081108,559.0197233081108,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,observed_ttft_ms,p90,1,1025.7249786237167,1025.7249786237167,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,observed_ttft_ms,p99,1,1997.8504467628543,1997.8504467628543,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,observed_ttft_ms,p99_9,1,2974.5270753182403,2974.5270753182403,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,latency_ms,p50,1,2273.740168771449,2273.740168771449,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,latency_ms,p90,1,2858.4620535127856,2858.4620535127856,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,latency_ms,p99,1,3930.2157554122637,3930.2157554122637,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,latency_ms,p99_9,1,5350.310413386284,5350.310413386284,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,inter_token_ms,p50,1,0.0065575203183788535,0.0065575203183788535,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,inter_token_ms,p90,1,27.147478696263175,27.147478696263175,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,inter_token_ms,p99,1,611.3916385221669,611.3916385221669,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,inter_token_ms,p99_9,1,1382.5222998678455,1382.5222998678455,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,jitter_abs_ms,p50,1,25.070241108695036,25.070241108695036,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,jitter_abs_ms,p90,1,25.070241108695036,25.070241108695036,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,jitter_abs_ms,p99,1,587.5353474009455,587.5353474009455,0.0,0.0,descriptive_single_soak
+plain-tls-soak,10000,jitter_abs_ms,p99_9,1,1355.2811487774193,1355.2811487774193,0.0,0.0,descriptive_single_soak

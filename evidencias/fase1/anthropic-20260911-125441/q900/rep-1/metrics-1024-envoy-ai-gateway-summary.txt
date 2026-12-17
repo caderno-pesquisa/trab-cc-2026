@@ -1,0 +1,3 @@
+CONTAINER,SAMPLES,AVG_CPU%,PEAK_CPU%,AVG_MEM,PEAK_MEM
+perf-envoy-ai-gateway,19,80.61%,83.84%,153.60MiB,154.50MiB
+perf-mock-server,19,1.43%,1.47%,3.96MiB,4.11MiB

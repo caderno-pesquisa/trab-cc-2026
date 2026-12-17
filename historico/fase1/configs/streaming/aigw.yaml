@@ -1,0 +1,31 @@
+# Same routes with the AI middleware in the path. The question this answers: does
+# chat-completion buffer the response? A middleware that parses the body would have to, and
+# buffering shows up immediately as inter-token jitter.
+tls:
+  certificates:
+    - certFile: /etc/traefik/cert.pem
+      keyFile: /etc/traefik/key.pem
+http:
+  routers:
+    plain:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [llm]
+      service: backend
+      middlewares: [ai]
+    secure:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [llmtls]
+      tls: {}
+      service: backend
+      middlewares: [ai]
+  services:
+    backend:
+      loadBalancer:
+        servers: [{url: "http://127.0.0.1:8081"}]
+  middlewares:
+    ai:
+      plugin:
+        chat-completion:
+          model: gpt-3.5-turbo
+          token: dummy
+          allowModelOverride: true

@@ -1,0 +1,19 @@
+title = "Verificação de segredos do artefato experimental"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Fixture JWT sintética utilizada exclusivamente nos benchmarks"
+condition = "AND"
+regexTarget = "secret"
+regexes = [
+    '''^benchsecret0123456789benchsecret01$'''
+]
+paths = [
+    '''^(?:\./)?(?:historico/fase1/)?configs/governance/(?:G0-noguard|G1-guards-serial|G2-guards-parallel|L2-jwt|L3-ratelimit)\.yaml$''',
+    '''^(?:\./)?(?:historico/fase1/)?configs/consolidation/(?:A-apigw|B-consolidated)\.yaml$'''
+]

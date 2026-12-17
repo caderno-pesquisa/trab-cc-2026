@@ -1,0 +1,32 @@
+{
+  "family": "soak",
+  "selected_cases": null,
+  "reps": 5,
+  "duration": 60,
+  "warmup": 10,
+  "streams": [
+    10000
+  ],
+  "tokens": 64,
+  "ttft_ms": 250,
+  "cadence_ms": 25,
+  "timeout": 120,
+  "qps": 100,
+  "stream_governance": false,
+  "fault_rate": 0.1,
+  "guard_ms": 50,
+  "churn_rates": [
+    0,
+    10,
+    100
+  ],
+  "hours": 24.0,
+  "report_interval": 60.0,
+  "sample_interval": 1,
+  "max_cv": 5,
+  "max_log_bytes": 1,
+  "gateway_cpus": "4-11",
+  "mock_cpus": "12-15",
+  "load_cpus": "0-3",
+  "topology": "remote"
+}

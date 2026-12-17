@@ -1,0 +1,18 @@
+# Parity config: three named models, so the registry lookup is non-trivial.
+# See docs/feature-parity.md for what each gateway does per request.
+model_list:
+  - model_name: openai/gpt-3.5-turbo
+    litellm_params:
+      model: openai/dummy
+      api_base: http://127.0.0.1:8081/v1
+      api_key: dummy
+  - model_name: openai/gpt-4o-mini
+    litellm_params:
+      model: openai/dummy-mini
+      api_base: http://127.0.0.1:8081/v1
+      api_key: dummy
+  - model_name: openai/gpt-4o
+    litellm_params:
+      model: openai/dummy-4o
+      api_base: http://127.0.0.1:8081/v1
+      api_key: dummy

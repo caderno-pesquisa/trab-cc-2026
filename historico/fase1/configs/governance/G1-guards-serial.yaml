@@ -1,0 +1,57 @@
+tls:
+  certificates:
+    - certFile: /etc/traefik/cert.pem
+      keyFile: /etc/traefik/key.pem
+http:
+  routers:
+    r:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [llmtls]
+      tls: {}
+      service: backend
+      middlewares: [auth, guard1, guard2, guard3]
+  services:
+    backend:
+      loadBalancer:
+        servers: [{url: "http://127.0.0.1:8081"}]
+  middlewares:
+    auth:
+      plugin:
+        jwt:
+          signingSecret: benchsecret0123456789benchsecret01
+    guard1:
+      plugin:
+        llm-guard:
+          endpoint: http://127.0.0.1:8082/v1/chat/completions
+          clientRequestFormat: ccr
+          format:
+            ccr:
+              model: guard-model
+          request:
+            blockConditions:
+              - reason: unsafe_content
+                condition: Contains("unsafe")
+    guard2:
+      plugin:
+        llm-guard:
+          endpoint: http://127.0.0.1:8082/v1/chat/completions
+          clientRequestFormat: ccr
+          format:
+            ccr:
+              model: guard-model
+          request:
+            blockConditions:
+              - reason: unsafe_content
+                condition: Contains("unsafe")
+    guard3:
+      plugin:
+        llm-guard:
+          endpoint: http://127.0.0.1:8082/v1/chat/completions
+          clientRequestFormat: ccr
+          format:
+            ccr:
+              model: guard-model
+          request:
+            blockConditions:
+              - reason: unsafe_content
+                condition: Contains("unsafe")

@@ -1,0 +1,25 @@
+# Adaptado para distribuição acadêmica em dezembro de 2026; ver PROVENANCE.md.
+# Configuração do cenário Anthropic Messages. Requer uma imagem compatível e autorizada.
+http:
+  routers:
+    messages:
+      rule: "PathPrefix(`/v1/messages`)"
+      entryPoints:
+        - llm
+      service: mock-backend
+      middlewares:
+        - ai-messages
+
+  services:
+    mock-backend:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8081"
+
+  middlewares:
+    ai-messages:
+      plugin:
+        messages-api:
+          apiKey: dummy
+          model: claude-haiku-4-5-20251001
+          allowModelOverride: true
